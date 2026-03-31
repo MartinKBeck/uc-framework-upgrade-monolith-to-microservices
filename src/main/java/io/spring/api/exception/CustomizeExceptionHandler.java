@@ -98,6 +98,17 @@ public class CustomizeExceptionHandler extends ResponseEntityExceptionHandler {
     return new ErrorResource(errors);
   }
 
+  @ExceptionHandler({IllegalArgumentException.class})
+  public ResponseEntity<Object> handleIllegalArgument(IllegalArgumentException e) {
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        .body(
+            new HashMap<String, Object>() {
+              {
+                put("message", e.getMessage());
+              }
+            });
+  }
+
   private String getParam(String s) {
     String[] splits = s.split("\\.");
     if (splits.length == 1) {
