@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="io.spring.infrastructure.mybatis.mapper.LoanMapper">
+    <resultMap id="loan" type="io.spring.core.loan.Loan">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="loan_number" property="loanNumber"/>
+        <result column="principal_amount" property="principalAmount"/>
+        <result column="interest_rate" property="interestRate"/>
+        <result column="term_months" property="termMonths"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findById" resultMap="loan">
+        select id, user_id, loan_number, principal_amount, interest_rate, term_months, status, created_at, updated_at
+        from loans
+        where id = #{id}
+    </select>
+</mapper>

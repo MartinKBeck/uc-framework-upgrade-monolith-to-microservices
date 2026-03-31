@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="io.spring.infrastructure.mybatis.readservice.LoanPaymentReadService">
+    <resultMap id="loanPaymentData" type="io.spring.application.data.LoanPaymentData">
+        <id column="id" property="id"/>
+        <result column="loan_id" property="loanId"/>
+        <result column="amount" property="amount"/>
+        <result column="principal_amount" property="principalAmount"/>
+        <result column="interest_amount" property="interestAmount"/>
+        <result column="payment_type" property="paymentType"/>
+        <result column="payment_date" property="paymentDate"/>
+        <result column="status" property="status"/>
+        <result column="reference_number" property="referenceNumber"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="filterConditions">
+        <where>
+            LP.loan_id = #{loanId}
+            <if test="paymentType != null">
+                AND LP.payment_type = #{paymentType}
+            </if>
+            <if test="startDate != null">
+                AND LP.payment_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND LP.payment_date &lt;= #{endDate}
+            </if>
+        </where>
+    </sql>
+
+    <select id="findPaymentsByLoanId" resultMap="loanPaymentData">
+        select LP.id, LP.loan_id, LP.amount, LP.principal_amount, LP.interest_amount,
+               LP.payment_type, LP.payment_date, LP.status, LP.reference_number, LP.created_at
+        from loan_payments LP
+        <include refid="filterConditions"/>
+        order by LP.payment_date desc
+        limit #{page.limit} offset #{page.offset}
+    </select>
+
+    <select id="countPaymentsByLoanId" resultType="java.lang.Integer">
+        select count(1)
+        from loan_payments LP
+        <include refid="filterConditions"/>
+    </select>
+</mapper>
